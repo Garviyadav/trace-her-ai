@@ -1,0 +1,59 @@
+﻿# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+venv/
+.venv/
+env/
+
+# Node.js and Next.js
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+.npm/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Private evidence and uploaded files
+uploads/
+evidence/
+private/
+storage/
+
+# Credentials and private keys
+*.pem
+*.key
+secrets/
+credentials/
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+
+# Operating system and IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Deployment and cache
+.vercel/
+.render/

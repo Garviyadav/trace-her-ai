@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-playfair: 'Playfair Display', Georgia, serif;
+}
+
+body {
+  color: #232127;
+  background-color: #FDFBF7;
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-serif {
+  font-family: var(--font-playfair);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F3ED;
+}
+::-webkit-scrollbar-thumb {
+  background: #D7A2B2;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B85D77;
+}
+
+/* Content Shield Blurring */
+.shield-blur {
+  filter: blur(14px);
+  user-select: none;
+  pointer-events: none;
+  transition: filter 0.3s ease-in-out;
+}
+
+.shield-unblurred {
+  filter: blur(0);
+  user-select: auto;
+  pointer-events: auto;
+  transition: filter 0.3s ease-in-out;
+}
