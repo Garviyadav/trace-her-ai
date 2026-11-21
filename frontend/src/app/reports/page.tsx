@@ -50,7 +50,8 @@ export default function ReportsPage() {
   };
 
   const handleExportPDF = () => {
-    window.print();
+    // Download directly from backend ReportLab PDF generator service
+    window.open("http://127.0.0.1:8000/api/v1/reports/inc-77a1b2c3-9821-4dca-88bc-aa2938190012/export-pdf", "_blank");
   };
 
   return (

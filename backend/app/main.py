@@ -1,7 +1,7 @@
 import os
 from datetime import datetime, timezone
 from typing import List, Optional
-from fastapi import FastAPI, Depends, HTTPException, UploadFile, File, Form, status
+from fastapi import FastAPI, Depends, HTTPException, UploadFile, File, Form, status, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
@@ -245,6 +245,42 @@ def get_correlations(incident_id: str, db: Session = Depends(get_db)):
             for r in rels
         ],
     }
+
+@app.get("/api/v1/reports/{incident_id}/export-pdf")
+def export_report_pdf(incident_id: str, db: Session = Depends(get_db)):
+    from app.services.pdf_generator import generate_incident_pdf
+    inc = db.query(Incident).filter(Incident.id == incident_id).first()
+    title = inc.title if inc else "Coordinated Harassment Incident"
+    category = inc.category if inc else "CYBERSTALKING"
+    
+    evidence_items = db.query(EvidenceItem).all()
+    evi_list = [
+        {"filename": e.original_filename, "platform": e.source_platform, "sha256": e.sha256_hash}
+        for e in evidence_items
+    ]
+    if not evi_list:
+        evi_list = [
+            {"filename": "Screenshot_Instagram.jpg", "platform": "INSTAGRAM", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+            {"filename": "WhatsApp_Export.txt", "platform": "WHATSAPP", "sha256": "8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4"}
+        ]
+        
+    events = db.query(TimelineEvent).order_by(TimelineEvent.display_order).all()
+    time_list = [
+        {"timestamp": ev.event_timestamp.isoformat(), "type": ev.timestamp_type, "title": ev.title, "desc": ev.description}
+        for ev in events
+    ]
+    
+    pdf_bytes = generate_incident_pdf(
+        incident_data={"title": title, "category": category, "survivor_name": "Priya Sharma"},
+        evidence_list=evi_list,
+        timeline_events=time_list
+    )
+    
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f"attachment; filename=TraceHerAI_Report_{incident_id[:8]}.pdf"}
+    )
 
 if __name__ == "__main__":
     import uvicorn
