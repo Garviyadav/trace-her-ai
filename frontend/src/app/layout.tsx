@@ -3,6 +3,8 @@ import "./globals.css";
 import { Navbar } from "@/components/ui/navbar";
 import { Footer } from "@/components/ui/footer";
 import { HelplineBanner } from "@/components/ui/helpline-banner";
+import { AuraBackground } from "@/components/ui/motion-primitives";
+import { CursorGuardianFollower, ScrollSilkProgress } from "@/components/ui/cursor-guardian";
 
 export const metadata: Metadata = {
   title: "TRACE HER AI — Digital Evidence Intelligence & Preservation Platform",
@@ -25,9 +27,12 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-ivory-100 text-charcoal-900 font-sans antialiased">
+      <body className="min-h-screen flex flex-col text-charcoal-900 font-sans antialiased relative">
+        <ScrollSilkProgress />
+        <AuraBackground />
+        <CursorGuardianFollower />
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 relative z-10">{children}</main>
         <Footer />
         <HelplineBanner />
       </body>
